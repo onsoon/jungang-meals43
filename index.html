@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2ac1bc">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='50'%3E%F0%9F%8D%9A%3C/text%3E%3C/svg%3E">
+  <title>오늘의 급식 | 부산중앙고등학교</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sample-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <p class="school"><span aria-hidden="true">🏫</span> <span id="school-name">부산중앙고등학교</span></p>
+      <a class="nav-link" href="#meals">오늘의 식단 <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">우리 학교, 오늘의 급식 🍚</p>
+      <h1 id="hero-title">배움도,<br>밥심으로.</h1>
+      <span class="hero-sticker" aria-hidden="true">🍙</span>
+      <div class="hero-bottom">
+        <p class="description">다음 시간은 몰라도,<br>다음 한 끼는 알고 가요. 🥄</p>
+        <a class="hero-link" href="#meals">오늘 뭐 먹지? <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="emoji-note" aria-hidden="true"><span>🥦</span><span>🍅</span><span>🍳</span><span>🥕</span><span>🍊</span></div>
+    </section>
+    <section id="meals" class="meals-section" aria-labelledby="meals-title">
+      <div class="section-intro"><p class="eyebrow">하루 세 번, 든든한 쉼표.</p><h2 id="meals-title">오늘의 식탁 <span aria-hidden="true">😋</span></h2></div>
+      <div class="date-bar">
+        <div class="date-copy"><span aria-hidden="true">📅</span><div><p id="date-label" class="date-label">오늘 날짜</p><div class="date-controls"><button id="prev-date" type="button" aria-label="이전 날짜">◀</button><time id="today" aria-live="polite"></time><button id="next-date" type="button" aria-label="다음 날짜">▶</button></div></div></div>
+        <label class="calendar-label" for="date-picker">날짜 선택<input id="date-picker" type="date" min="1900-01-01" max="9999-12-31"></label>
+        <button id="refresh" type="button"><span aria-hidden="true">↻</span> 새로고침</button>
+      </div>
+      <nav class="week-navigation" aria-label="선택한 날짜가 속한 주">
+        <div id="week-days" class="week-days"></div>
+        <button id="go-today" type="button">📅 오늘</button>
+      </nav>
+      <p id="status" class="status" role="status">급식 정보를 불러오는 중입니다.</p>
+      <div id="meal-list" class="meal-list" aria-busy="true"></div>
+      <p class="meal-note">메뉴 옆 작은 태그는 학교에서 안내하는 알레르기 유발 식품 번호와 이름입니다. 🔎</p>
+    </section>
+    <section class="story" aria-labelledby="story-title">
+      <div class="story-copy"><p class="eyebrow">밥 먹는 시간도, 학교생활이니까.</p><h2 id="story-title">잘 먹고,<br>같이 자라요. 🌱</h2><p>한 끼 든든히 먹고 나면<br>오후의 우리도 조금 더 든든해지니까요.</p></div>
+      <figure class="photo-block">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="색색의 채소를 담아 차린 식탁" loading="lazy" width="1600" height="1067">
+        <figcaption>🥗 한 끼를 기다리는 마음. <span>분위기 이미지 · 실제 학교 급식 사진이 아닙니다.</span></figcaption>
+      </figure>
+    </section>
+    <footer>
+      <p class="footer-title">오늘도 잘 먹겠습니다. 🙌</p>
+      <div class="footer-meta"><div><p id="api-source">데이터 출처: <a href="https://open.neis.go.kr/" target="_blank" rel="noopener noreferrer">나이스 교육정보 개방 포털</a> · 급식식단정보</p><p id="sample-source" hidden>예시 데이터 · sample-data.js (실제 학교 식단이 아닙니다.)</p></div><p>사진: <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a></p></div>
+      <p>학교 사정에 따라 실제 식단이 달라질 수 있습니다.</p>
+    </footer>
+    <details class="settings allergies">
+      <summary>⚠️ 내 알레르기</summary>
+      <p class="settings-help">해당하는 식품을 체크하면 메뉴에 표시된 알레르기 번호와 비교해 강조합니다. 선택은 이 브라우저에 저장됩니다.</p>
+      <fieldset class="allergy-fieldset"><legend>알레르기 유발 식품 선택</legend><div id="allergy-options" class="allergy-options"></div></fieldset>
+      <p id="allergy-status" class="settings-help" role="status"></p>
+      <p class="settings-help">태그가 없거나 강조되지 않은 메뉴도 안전하다는 뜻은 아닙니다. 식사 전 학교에서 안내하는 원재료·알레르기 정보를 확인해 주세요.</p>
+    </details>
+    <details class="settings">
+      <summary>⚙️ 설정</summary>
+      <form id="key-form" autocomplete="off">
+        <label for="api-key">나이스 인증키</label>
+        <p class="settings-help" id="key-help">이 브라우저에만 저장하며, 나이스 API 요청에만 사용합니다. 비워서 저장하면 키 없이 조회합니다.</p>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="key-help" placeholder="인증키 입력">
+        <div class="settings-actions"><button type="submit">저장</button><button id="delete-key" type="button">저장된 키 삭제</button></div>
+        <p id="key-status" class="settings-help" role="status"></p>
+      </form>
+    </details>
+    <noscript>급식 정보를 보려면 자바스크립트를 허용해 주세요.</noscript>
+  </main>
+</body>
+</html>
